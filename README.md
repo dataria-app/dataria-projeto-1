@@ -8,14 +8,29 @@ O passo a passo fica no app. Aqui está a pasta pronta, com lacunas marcadas com
 
 ## Comece
 
-**No navegador.** Em **Use this template**, escolha **Open in a codespace**. O Python e as bibliotecas já vêm instalados. O Codespaces é grátis até um limite mensal, e o GitHub bloqueia quando ele acaba. Publique o seu trabalho: um codespace não publicado se perde quando é apagado.
+**Com o Git.** Em **Use this template**, escolha **Create a new repository** e clone o seu repositório.
 
-**No seu computador.** Em **Use this template**, escolha **Create a new repository**. Clone o repositório e, na pasta dele, com o Python 3.11 ou mais novo:
+**Sem o Git.** Em **Code**, escolha **Download ZIP**, extraia e entre na pasta que tem o `requirements.txt`. O Git só faz falta no fim, para publicar.
+
+Na pasta, com o Python 3.11 ou mais novo, crie e ative a venv.
+
+Windows (PowerShell):
+
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+macOS e Linux:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\Activate.ps1
-# macOS e Linux: source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Com `(.venv)` no começo da linha, instale as bibliotecas:
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
