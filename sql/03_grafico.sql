@@ -1,0 +1,2 @@
+-- Missão 8: uma linha por mês, com as colunas mes, ipca e selic, ordenada por mês.
+-- Parta da P5, sem o WHERE.

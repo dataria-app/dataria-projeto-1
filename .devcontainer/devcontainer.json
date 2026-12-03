@@ -1,0 +1,10 @@
+{
+  "name": "Dataria: Projeto 1",
+  "image": "mcr.microsoft.com/devcontainers/python:3.3.4-3.12-bookworm@sha256:810cf704128b9d4fa64dc14576335655340871e7a2c046bb08f7952549cb92c5",
+  "postCreateCommand": "python -m pip install -r requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}

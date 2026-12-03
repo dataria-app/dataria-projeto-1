@@ -1,0 +1,151 @@
+{
+  "projeto": 1,
+  "banco": "dados/inflacao_juros.duckdb",
+  "arquivos": [
+    "README.md",
+    "requirements.txt",
+    "consulta.py",
+    "dataria.py",
+    "pipeline.py",
+    "sql/01_carregar_bruto.sql",
+    "sql/02_limpar.sql",
+    "sql/03_grafico.sql",
+    "sql/perguntas.sql"
+  ],
+  "missoes": [
+    {
+      "ordem": 1,
+      "titulo": "Prepare o ambiente",
+      "bibliotecas": ["duckdb", "requests", "matplotlib"],
+      "valores": [
+        {
+          "consulta": "SELECT date_diff('day', DATE '2015-01-01', DATE '2024-12-31') + 1 AS dias"
+        }
+      ]
+    },
+    {
+      "ordem": 2,
+      "titulo": "Baixe as séries do Banco Central",
+      "arquivos": ["dados/bruto/ipca.csv", "dados/bruto/selic.csv"],
+      "valores": [
+        {
+          "consulta": "SELECT valor FROM read_csv('dados/bruto/ipca.csv', delim = ';', header = true, all_varchar = true) WHERE data = '01/04/2020'"
+        }
+      ]
+    },
+    {
+      "ordem": 3,
+      "titulo": "Carregue o dado bruto no DuckDB",
+      "sem_lacunas": ["sql/01_carregar_bruto.sql"],
+      "tabelas": {
+        "ipca_bruto": {
+          "data": "VARCHAR",
+          "valor": "VARCHAR"
+        },
+        "selic_bruta": {
+          "data": "VARCHAR",
+          "valor": "VARCHAR"
+        }
+      },
+      "valores": [
+        {
+          "consulta": "SELECT MIN(valor) AS menor FROM ipca_bruto"
+        }
+      ]
+    },
+    {
+      "ordem": 4,
+      "titulo": "Limpe datas e vírgulas",
+      "sem_lacunas": ["sql/02_limpar.sql"],
+      "tabelas": {
+        "ipca": {
+          "mes": "DATE",
+          "variacao": "DECIMAL"
+        },
+        "selic": {
+          "mes": "DATE",
+          "taxa": "DECIMAL"
+        }
+      },
+      "valores": [
+        {
+          "consulta": "SELECT MIN(variacao) AS menor FROM ipca"
+        }
+      ]
+    },
+    {
+      "ordem": 5,
+      "titulo": "Pergunte sobre a inflação",
+      "tabelas": {
+        "ipca": {
+          "mes": "DATE",
+          "variacao": "DECIMAL"
+        }
+      },
+      "valores": [
+        {
+          "pergunta": "P1"
+        },
+        {
+          "pergunta": "P2"
+        }
+      ]
+    },
+    {
+      "ordem": 6,
+      "titulo": "Pergunte sobre os juros",
+      "tabelas": {
+        "selic": {
+          "mes": "DATE",
+          "taxa": "DECIMAL"
+        }
+      },
+      "valores": [
+        {
+          "pergunta": "P3"
+        },
+        {
+          "pergunta": "P4",
+          "faixa": "media"
+        }
+      ]
+    },
+    {
+      "ordem": 7,
+      "titulo": "Junte inflação e juros",
+      "tabelas": {
+        "ipca": {
+          "mes": "DATE",
+          "variacao": "DECIMAL"
+        },
+        "selic": {
+          "mes": "DATE",
+          "taxa": "DECIMAL"
+        }
+      },
+      "valores": [
+        {
+          "pergunta": "P5"
+        },
+        {
+          "pergunta": "P6"
+        }
+      ]
+    },
+    {
+      "ordem": 8,
+      "titulo": "Faça o gráfico e rode tudo de uma vez",
+      "sem_lacunas": ["pipeline.py", "sql/03_grafico.sql"],
+      "arquivos": ["grafico.png"],
+      "grafico": {
+        "arquivo": "sql/03_grafico.sql",
+        "colunas": ["mes", "ipca", "selic"]
+      },
+      "valores": [
+        {
+          "consulta": "SELECT COUNT(*) AS linhas FROM ipca AS i JOIN selic AS s ON s.mes = i.mes"
+        }
+      ]
+    }
+  ]
+}
